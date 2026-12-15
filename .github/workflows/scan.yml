@@ -26,8 +26,10 @@ jobs:
       - name: Run tests
         run: python -m pytest -q
 
-      - name: Run scan
-        run: PYTHONPATH=. python gem_hunter/gem_hunter/main.py
+      -       - name: Run scan
+        run: PYTHONPATH=gem_hunter/gem_hunter python -m main
+
+        
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
